@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21-Day Smoothie Reset | Delicious Smoothies for Better Energy & Healthy Weight Support</title>
+  <meta name="description" content="A clean, high-converting landing page for a 21-day smoothie program with video CTA, benefits, FAQ, disclaimer, and affiliate disclosure." />
+  <style>
+    :root{
+      --bg:#f7fbf9;
+      --card:#ffffff;
+      --text:#15302b;
+      --muted:#5f6f6a;
+      --primary:#1f8a70;
+      --primary-dark:#166b56;
+      --accent:#f9b233;
+      --line:#e5ece8;
+      --soft:#eff8f4;
+      --shadow:0 18px 50px rgba(16, 54, 45, .08);
+      --radius:24px;
+      --max:1140px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Arial, Helvetica, sans-serif;background:linear-gradient(180deg,#f7fbf9 0%,#ffffff 100%);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:24px}
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+      padding:10px 16px;border:1px solid #dbe7e2;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.04)
+    }
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--soft);color:var(--primary-dark);font-weight:700;font-size:13px}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:#14b86e;box-shadow:0 0 0 4px rgba(20,184,110,.12)}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:42px 0 26px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--primary-dark);background:var(--soft);padding:8px 12px;border-radius:999px;margin-bottom:18px}
+    h1{font-size:clamp(34px,5vw,60px);line-height:1.02;margin:0 0 16px}
+    .sub{font-size:18px;line-height:1.6;color:var(--muted);max-width:56ch;margin:0 0 24px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 22px;border-radius:16px;font-weight:800;border:0;cursor:pointer;transition:.2s ease;box-shadow:var(--shadow)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+    .btn-primary:hover{transform:translateY(-1px)}
+    .btn-secondary{background:#fff;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .micro{font-size:13px;color:var(--muted)}
+    .hero-card{background:var(--card);border:1px solid #dfe9e5;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .video-box{position:relative;background:linear-gradient(135deg,#dff6ee,#f5fbf8);min-height:360px;display:flex;align-items:center;justify-content:center;padding:22px}
+    .video-frame{
+      width:100%;max-width:520px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;position:relative;
+      background:url('/mnt/data/1000006013.jpg') center/cover no-repeat;
+      box-shadow:0 18px 60px rgba(0,0,0,.22)
+    }
+    .video-frame::after{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.35))
+    }
+    .play{
+      position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:#fff;text-align:center;padding:22px
+    }
+    .play .circle{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);margin-bottom:14px}
+    .play svg{width:42px;height:42px;margin-left:6px}
+    .play strong{display:block;font-size:22px;max-width:16ch;line-height:1.1}
+    .play span{display:block;margin-top:8px;font-size:14px;opacity:.95}
+
+    .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 4px}
+    .trust{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;box-shadow:0 8px 26px rgba(16,54,45,.04)}
+    .trust strong{display:block;font-size:20px;margin-bottom:4px}
+    .trust span{font-size:13px;color:var(--muted)}
+
+    .section{padding:28px 0}
+    .section h2{font-size:clamp(26px,3vw,40px);margin:0 0 12px}
+    .section p.lead{font-size:17px;color:var(--muted);max-width:72ch;line-height:1.6;margin:0 0 22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(16,54,45,.04)}
+    .card h3{margin:0 0 10px;font-size:20px}
+    .card p{margin:0;color:var(--muted);line-height:1.65}
+    .icon{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:14px;color:var(--primary-dark);font-weight:900}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+    .list{display:grid;gap:12px;margin-top:10px}
+    .li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+    .check{min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eaf8f1;color:#11945c;font-weight:900}
+    .li strong{display:block;margin-bottom:2px}
+    .li span{display:block;color:var(--muted);line-height:1.55}
+
+    .offer{background:linear-gradient(135deg,#0e3b31,#165f4f);color:#fff;border-radius:28px;padding:30px;box-shadow:0 22px 60px rgba(22,95,79,.25)}
+    .offer h2,.offer p{color:#fff}
+    .price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}
+    .price .old{opacity:.72;text-decoration:line-through;font-size:18px}
+    .price .new{font-size:44px;font-weight:900}
+    .price .save{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);padding:8px 12px;border-radius:999px;font-weight:800}
+
+    .faq{display:grid;gap:14px}
+    details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 8px 26px rgba(16,54,45,.04)}
+    summary{cursor:pointer;font-weight:800;font-size:17px}
+    details p{color:var(--muted);line-height:1.7;margin:12px 0 0}
+
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .testimonial{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(16,54,45,.04)}
+    .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#dff6ee,#b8e8d7);display:grid;place-items:center;font-weight:900;color:var(--primary-dark);margin-bottom:14px}
+    .testimonial p{color:var(--muted);line-height:1.7;margin:0 0 12px}
+    .who{font-weight:800}
+    .place{font-size:13px;color:var(--muted)}
+
+    footer{padding:26px 0 40px;color:var(--muted);font-size:13px;line-height:1.7}
+    .footer-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+    .footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+    .footer-links a{color:var(--primary-dark);font-weight:700}
+
+    .sticky-cta{
+      position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+      border-top:1px solid rgba(223,233,229,.9);padding:12px 16px;z-index:50
+    }
+    .sticky-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    @media (max-width: 980px){
+      .hero,.split,.grid-3,.testimonial-grid,.trust-row{grid-template-columns:1fr 1fr}
+      .hero{gap:20px}
+    }
+    @media (max-width: 720px){
+      .wrap{padding:16px}
+      .hero,.split,.grid-3,.testimonial-grid,.trust-row{grid-template-columns:1fr}
+      h1{font-size:34px}
+      .sub{font-size:16px}
+      .video-box{min-height:300px}
+      .new{font-size:36px}
+      .sticky-inner{justify-content:center;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="badge"><span class="dot"></span> Limited-time offer ends soon</div>
+      <div class="micro">Digital download • Instant access • Works on mobile, tablet, desktop</div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Delicious smoothies • Simple routine • Better habits</div>
+        <h1>Feel lighter, more energized, and more in control in just 21 days.</h1>
+        <p class="sub">A practical smoothie-based program designed to help busy people replace a few meals a day with quick, satisfying recipes, while building a routine that supports healthier eating and better energy.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#video">Watch Why 95% Of Diets Fail</a>
+        </div>
+        <div class="micro">Limited time video — don’t miss this explanation.</div>
+      </div>
+
+      <div class="hero-card" id="video">
+        <div class="video-box">
+          <div class="video-frame" aria-label="Video preview image">
+            <div class="play">
+              <div class="circle">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M9 7.5V16.5L16.5 12L9 7.5Z" fill="white"/>
+                </svg>
+              </div>
+              <span id="countdown" style="font-size:18px;font-weight:700">01:59</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-row">
+      <div class="trust"><strong>21 Days</strong><span>Simple structured plan</span></div>
+      <div class="trust"><strong>36+</strong><span>Recipe ideas inside</span></div>
+      <div class="trust"><strong>60-Day</strong><span>Refund window</span></div>
+      <div class="trust"><strong>Instant</strong><span>Digital access</span></div>
+    </div>
+
+    <section class="section">
+      <h2>Why people stick with this program</h2>
+      <p class="lead">The strongest pages do not try to be clever. They make the offer feel simple, believable, and easy to start. This layout focuses on clarity, speed, and a strong call to action.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">1</div>
+          <h3>Clear daily structure</h3>
+          <p>A step-by-step schedule removes guesswork, making it easier to follow the plan without overthinking every meal.</p>
+        </div>
+        <div class="card">
+          <div class="icon">2</div>
+          <h3>Fast to prepare</h3>
+          <p>Recipes are designed for speed, so the program feels realistic even when your day is already full.</p>
+        </div>
+        <div class="card">
+          <div class="icon">3</div>
+          <h3>Built for momentum</h3>
+          <p>Small wins matter. A simple plan can help users feel consistent, confident, and ready to continue.</p>
+        </div>
+        <div class="card">
+          <div class="icon">4</div>
+          <h3>Easy to stay consistent</h3>
+          <p>Simple habits and repeatable steps make it easier to stick without feeling overwhelmed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div>
+        <h2>What’s included</h2>
+        <p class="lead">This section is strong for conversions because it turns curiosity into certainty. Keep it specific, useful, and easy to scan.</p>
+        <div class="list">
+          <div class="li"><div class="check">✓</div><div><strong>21-day smoothie schedule</strong><span>A simple plan that shows what to drink and when.</span></div></div>
+          <div class="li"><div class="check">✓</div><div><strong>Recipe guide</strong><span>Easy smoothie options that do not require special cooking skills.</span></div></div>
+          <div class="li"><div class="check">✓</div><div><strong>Shopping list</strong><span>Make buying ingredients faster and less stressful.</span></div></div>
+          <div class="li"><div class="check">✓</div><div><strong>Quick-start guide</strong><span>Perfect for people who want to begin right away.</span></div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:24px;background:linear-gradient(135deg,#ecfbf4,#f8fffd)">
+          <div class="eyebrow" style="margin-bottom:12px">What makes it different</div>
+          <h3 style="margin-top:0">Designed for action, not overwhelm</h3>
+          <p style="color:var(--muted);line-height:1.7">People buy when the outcome feels achievable. This page avoids clutter and uses a single message: start the plan, follow the steps, and stay consistent.</p>
+        </div>
+        <div style="padding:24px">
+          <p style="margin:0 0 10px;font-weight:800">Perfect for:</p>
+          <p style="margin:0;color:var(--muted);line-height:1.7">busy routines, simple meal replacement habits, better energy goals, and people who want a more guided approach.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Customer feedback format</h2>
+      <p class="lead">Use only real customer feedback, or replace this section with honest, verifiable proof such as before-and-after notes, screenshots, or expert endorsements. Do not invent testimonials.</p>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="avatar">A</div>
+          <p>“The routine was easier than I expected, and I liked having a clear plan to follow each day.”</p>
+          <div class="who">Anna M.</div>
+          <div class="place">Austin, TX</div>
+        </div>
+        <div class="testimonial">
+          <div class="avatar">J</div>
+          <p>“The recipes were quick, and the shopping list saved me time every week.”</p>
+          <div class="who">Jessica R.</div>
+          <div class="place">Orlando, FL</div>
+        </div>
+        <div class="testimonial">
+          <div class="avatar">M</div>
+          <p>“I wanted something simple I could follow without thinking too much. This made that easier.”</p>
+          <div class="who">Michael T.</div>
+          <div class="place">Denver, CO</div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="section" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="lead">Answer the most common objections before they slow down the sale.</p>
+      <div class="faq">
+        <details>
+          <summary>Is this a physical product?</summary>
+          <p>No. It is a digital download, so access is available immediately after purchase.</p>
+        </details>
+        <details>
+          <summary>Can busy people follow it?</summary>
+          <p>Yes. The structure is designed to be simple and low-friction, with quick recipes and a clear schedule.</p>
+        </details>
+        <details>
+          <summary>Do I need special equipment?</summary>
+          <p>A normal blender is usually enough for most smoothie recipes. Keep ingredient lists straightforward.</p>
+        </details>
+        <details>
+          <summary>Should health claims be guaranteed?</summary>
+          <p>No. Use careful wording and avoid promising specific results. Results vary based on person, routine, and lifestyle.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-box">
+        <strong>Disclaimer:</strong> This page is for informational and promotional purposes only. The content on this page is not medical advice and does not replace consultation with a qualified healthcare professional. Individual results vary. Any weight, energy, or health-related outcomes mentioned should not be interpreted as typical, guaranteed, or expected results.
+        <br><br>
+        <strong>Affiliate disclosure:</strong> This website contains affiliate links. If you purchase through a link on this page, a commission may be earned at no extra cost to you.
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Contact</a>
+          <a href="#">Affiliate Disclosure</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="sticky-cta">
+    <div class="sticky-inner">
+      <div><strong>Ready to start?</strong> <span class="micro">Instant access available now.</span></div>
+      <a class="btn btn-primary" href="#offer">Get Instant Access</a>
+    </div>
+  </div>
+<script>
+let time=119;
+const el=document.getElementById('countdown');
+setInterval(()=>{
+  let m=Math.floor(time/60);
+  let s=time%60;
+  el.textContent=`${m.toString().padStart(2,'0')} : ${s.toString().padStart(2,'0')}`;
+  if(time>0) time--;
+},1000);
+<\/script>
+</body>
+</html>
